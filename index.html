@@ -43,9 +43,9 @@
   header.top{
     position:sticky; top:0; z-index:60;
     backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    background:rgba(253,251,247,.88);
+    background:rgba(253,251,247,.90);
     border-bottom:1px solid var(--line);
-    padding:10px 18px;
+    padding:10px 18px 10px 74px;
     display:flex; align-items:center; justify-content:space-between; gap:10px;
   }
   .brand{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px}
@@ -67,13 +67,10 @@
   }
   .wrap{max-width:1080px; margin:0 auto; padding:20px 16px 100px}
   .hero{
-    background:var(--paper);
-    border:1px solid var(--line);
+    background:var(--paper); border:1px solid var(--line);
     border-radius:calc(var(--radius) + 6px);
-    padding:26px 24px 22px;
-    box-shadow:var(--shadow);
-    position:relative; overflow:hidden;
-    margin-bottom:22px;
+    padding:26px 24px 22px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden; margin-bottom:22px;
   }
   .hero::after{
     content:""; position:absolute; right:-60px; top:-60px;
@@ -185,12 +182,8 @@
   .illus svg{max-width:100%; height:auto}
   .illus .caption{font-size:11px; color:var(--ink-soft); text-align:center}
 
-  /* ── Notebook: 2 full A4-ratio pages, drawable with Apple Pencil ── */
-  .homework{
-    margin-top:18px;
-    background:transparent;
-    padding:0;
-  }
+  /* ── Notebook ── */
+  .homework{margin-top:18px; background:transparent; padding:0}
   .homework h5{
     margin:0 0 5px; font-size:12px; text-transform:uppercase; letter-spacing:1px;
     color:var(--terra);
@@ -198,32 +191,24 @@
   .homework .task-desc{font-size:13px; color:var(--ink-soft); margin-bottom:12px}
   .pages-stack{display:flex; flex-direction:column; gap:14px}
   .sheet-wrap{
-    position:relative;
-    width:100%;
-    aspect-ratio:0.72;
-    border-radius:10px;
-    border:1px solid #d6cbbd;
+    position:relative; width:100%; aspect-ratio:0.72;
+    border-radius:10px; border:1px solid #d6cbbd;
     background:
       repeating-linear-gradient(to bottom, transparent 0 31px, #d9d0c2 31px 32px),
       linear-gradient(180deg,#fffdf6,#fbf6ea);
     box-shadow:0 10px 26px rgba(120,100,80,.14);
-    overflow:hidden;
-    touch-action:none;
+    overflow:hidden; touch-action:none;
   }
   .sheet-wrap::before{
-    content:"";
-    position:absolute; left:0; top:0; bottom:0; width:42px;
+    content:""; position:absolute; left:0; top:0; bottom:0; width:42px;
     background:linear-gradient(90deg, rgba(215,165,158,.20), transparent);
     border-right:1px solid #e2b7b0;
-    pointer-events:none;
-    z-index:2;
+    pointer-events:none; z-index:2;
   }
   .sheet-wrap::after{
-    content:"";
-    position:absolute; inset:0;
+    content:""; position:absolute; inset:0;
     box-shadow:inset 0 0 60px rgba(255,255,255,.35);
-    pointer-events:none;
-    z-index:2;
+    pointer-events:none; z-index:2;
   }
   .sheet-num{
     position:absolute; right:14px; bottom:10px;
@@ -236,11 +221,9 @@
   }
   .pencil-bar{
     display:flex; flex-wrap:wrap; align-items:center; gap:8px;
-    margin:10px 0 2px;
-    padding:8px 10px;
-    background:rgba(253,251,247,.85);
-    border:1px solid var(--line);
-    border-radius:14px;
+    margin:10px 0 2px; padding:8px 10px;
+    background:rgba(253,251,247,.88);
+    border:1px solid var(--line); border-radius:14px;
     position:sticky; top:54px; z-index:40;
     backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
   }
@@ -283,7 +266,7 @@
   .grade-box .score{font-size:20px; font-weight:700; color:#4c5a3c}
   .grade-box .feedback{color:#5a6650; margin-top:4px; font-size:12.5px}
 
-  /* ── Exam UI ── */
+  /* ── Exam ── */
   .exam-wrap{
     background:var(--paper); border:1px solid var(--line);
     border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
@@ -300,7 +283,6 @@
   .exam-opt:hover{background:var(--cream)}
   .exam-opt.correct{background:var(--olive-soft); border-color:#9ba68a}
   .exam-opt.wrong{background:var(--rose-soft); border-color:#d7a59e}
-  .exam-nav{display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:10px}
   .exam-result{text-align:center; padding:20px 10px}
   .exam-result .big{font-size:34px; font-weight:700; color:var(--terra)}
   .exam-result .sub{font-size:13px; color:var(--ink-soft); margin-top:6px}
@@ -311,11 +293,159 @@
     font-size:11px; color:var(--ink-soft); display:flex; flex-wrap:wrap;
     justify-content:space-between; gap:8px;
   }
-  @media(max-width:600px){
-    .hero{padding:20px 16px}
-    .hero h1{font-size:20px}
-    .lesson-head{padding:13px 13px 10px}
-    .lesson-body{padding:0 13px 15px}
+
+  /* ══════════════════════════════════════════
+     GLOBAL TOOLBAR
+     ══════════════════════════════════════════ */
+  #globalToolbar{
+    position:fixed;
+    left:10px; top:50%;
+    transform:translateY(-50%);
+    z-index:200;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    background:rgba(253,251,247,.95);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:8px 6px;
+    box-shadow:0 12px 34px rgba(90,75,60,.16);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    max-height:86vh;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  #globalToolbar button{
+    width:40px; height:40px; border-radius:14px;
+    border:1px solid var(--line); background:#fff;
+    display:grid; place-items:center; cursor:pointer;
+    font-size:17px; color:var(--ink);
+    position:relative; flex:0 0 auto;
+  }
+  #globalToolbar button.active{
+    background:var(--ink); color:#fff; border-color:var(--ink);
+  }
+  #globalToolbar .tb-sep{
+    width:26px; height:1px; background:var(--line); margin:2px 0;
+  }
+  .tb-palette{
+    display:none;
+    flex-direction:column; gap:5px; align-items:center;
+    padding:6px 0;
+  }
+  .tb-palette.open{display:flex}
+  .tb-color{
+    width:26px; height:26px; border-radius:50%;
+    border:2px solid #fff; box-shadow:0 0 0 1px var(--line);
+    cursor:pointer;
+  }
+  .tb-color.active{box-shadow:0 0 0 2px var(--ink)}
+
+  /* ══════════════════════════════════════════
+     ANNOTATIONS
+     ══════════════════════════════════════════ */
+  .hl-mark{
+    background:transparent;
+    border-radius:4px;
+    padding:1px 0;
+    transition:background .15s;
+  }
+  /* Sticky note — бело-бежевая, сворачиваемая */
+  .sticky-note{
+    position:absolute;
+    width:190px;
+    min-height:140px;
+    border-radius:14px;
+    padding:10px 10px 26px;
+    background:#faf6ee; /* бело-бежевый */
+    border:1px solid #e6dccd;
+    box-shadow:0 10px 24px rgba(90,75,60,.16);
+    z-index:120;
+    cursor:move;
+    user-select:none;
+    transition:width .2s, min-height .2s, height .2s, border-radius .2s;
+    overflow:hidden;
+  }
+  .sticky-note .note-head{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:6px; margin-bottom:6px;
+    font-size:10px; text-transform:uppercase; letter-spacing:.7px;
+    color:#9a8b7a;
+  }
+  .sticky-note .note-title{font-weight:600}
+  .sticky-note .note-controls{display:flex; gap:4px}
+  .sticky-note .note-btn{
+    width:22px; height:22px; border-radius:50%;
+    background:rgba(231,215,198,.55); border:none;
+    font-size:11px; cursor:pointer; display:grid; place-items:center;
+    color:#6f6357;
+  }
+  .sticky-note .note-body{
+    position:relative;
+    height:82px;
+    border-radius:8px;
+    background:#fffdf8;
+    border:1px solid #efe7da;
+    overflow:hidden;
+  }
+  .sticky-note .note-body canvas{
+    width:100%; height:100%; display:block;
+  }
+  .sticky-note .resize-handle{
+    position:absolute; right:6px; bottom:5px;
+    width:16px; height:16px; cursor:nwse-resize;
+    border-right:2px solid #d9cbb8; border-bottom:2px solid #d9cbb8;
+    border-radius:0 0 5px 0;
+  }
+
+  /* Collapsed state: квадратная маленькая плашка в том же месте */
+  .sticky-note.collapsed{
+    width:64px;
+    min-height:64px;
+    height:64px;
+    border-radius:50%;
+    padding:0;
+    display:grid; place-items:center;
+    background:#faf6ee;
+    cursor:pointer;
+  }
+  .sticky-note.collapsed .note-head,
+  .sticky-note.collapsed .note-body,
+  .sticky-note.collapsed .resize-handle{display:none}
+  .sticky-note.collapsed::after{
+    content:"📝";
+    font-size:22px;
+    display:block;
+  }
+  .sticky-note.collapsed:hover{transform:scale(1.05)}
+
+  /* Sticker — нарисованные SVG */
+  .sticker{
+    position:absolute;
+    width:56px; height:56px;
+    cursor:move; z-index:115;
+    user-select:none;
+    filter:drop-shadow(0 4px 8px rgba(90,75,60,.16));
+    display:grid; place-items:center;
+    touch-action:none;
+  }
+  .sticker svg{width:100%; height:100%; display:block; pointer-events:none}
+  .sticker .st-close{
+    position:absolute; right:-6px; top:-6px;
+    width:20px; height:20px; border-radius:50%;
+    background:#fff; border:1px solid var(--line);
+    font-size:11px; cursor:pointer; display:grid; place-items:center;
+    color:#7c7368; pointer-events:auto;
+  }
+  #annotLayer{
+    position:absolute; inset:0; pointer-events:none; z-index:110;
+  }
+  #annotLayer > *{pointer-events:auto}
+
+  ::selection{background:rgba(215,165,158,.55)}
+
+  @media(max-width:700px){
+    header.top{padding-left:68px}
+    #globalToolbar{left:6px; padding:6px 4px; border-radius:20px}
+    #globalToolbar button{width:36px; height:36px; border-radius:12px; font-size:15px}
   }
 </style>
 </head>
@@ -332,12 +462,22 @@
   </div>
 </header>
 
+<!-- ═══════════ GLOBAL TOOLBAR (без очистки) ═══════════ -->
+<div id="globalToolbar">
+  <button id="tbHighlight" title="Выделитель текста">🖍️</button>
+  <button id="tbNote" title="Заметка">📝</button>
+  <button id="tbSticker" title="Наклейки">✨</button>
+  <div class="tb-sep"></div>
+  <div class="tb-palette" id="tbPalette"></div>
+</div>
+
 <main class="wrap">
+  <div id="annotLayer"></div>
 
   <section class="hero">
     <span class="kicker">Полный практический курс</span>
     <h1>Основы общей психологии · Профессиональная этика психолога в Исламе · Коучинг · Психология развития · Диагностика личности</h1>
-    <p>Теория, практики, тематические схемы и тетрадные листы для письма Apple Pencil. Пишите от руки прямо на листах, сдавайте работу и получайте оценку. В конце курса — итоговый экзамен.</p>
+    <p>Теория, практики, тематические схемы и тетрадные листы для письма Apple Pencil. Пишите от руки прямо на листах, выделяйте текст пастельными маркерами, клейте заметки и наклейки. В конце курса — итоговый экзамен.</p>
     <div class="stats">
       <div class="stat"><b>4</b>модуля</div>
       <div class="stat"><b>16</b>недель</div>
@@ -392,7 +532,6 @@
       <div class="content">
         <h4>Консультирование в исламском контексте</h4>
         <p>Консультирование через призму Ислама — это процесс профессиональной помощи, который интегрирует психологические знания с исламским мировоззрением. Ключевое отличие от секулярного консультирования: цели, ценности и методы согласуются с шариатом, а конечная цель включает не только психологическое благополучие, но и приближение к Аллаху.</p>
-
         <h4>Цели консультирования</h4>
         <table>
           <tr><th>Уровень</th><th>Цели</th></tr>
@@ -400,7 +539,6 @@
           <tr><td>Исламский</td><td>Укрепление имана, осознание связи с Аллахом, покаяние (тауба), исправление отношений с людьми</td></tr>
           <tr><td>Интегративный</td><td>Гармония души (нафс), разума (акль) и тела</td></tr>
         </table>
-
         <div class="illus">
           <svg viewBox="0 0 420 150" width="420" height="150">
             <rect x="10" y="20" width="120" height="110" rx="18" fill="#e8ede2" stroke="#9ba68a" stroke-width="2"/>
@@ -418,7 +556,6 @@
           </svg>
           <div class="caption">Гармония нафса, акля и тела — интегративная цель исламского консультирования</div>
         </div>
-
         <h4>Модель исламского консультирования</h4>
         <ol>
           <li><strong>Личность консультанта</strong> — мусульманин, практикующий, обладающий знанием и адабом</li>
@@ -426,9 +563,7 @@
           <li><strong>Процесс</strong> — этапы: установление контакта → оценка → вмешательство → завершение</li>
           <li><strong>Контекст</strong> — исламские ценности, культура, семья, община</li>
         </ol>
-
         <div class="note"><strong>Этические границы:</strong> консультант-мусульманин не заменяет факиха (правоведа). Вопросы фикха (например, детали развода, наследства) — вне компетенции психолога; он перенаправляет к специалисту.</div>
-
         <h4>Практика (5 часов)</h4>
         <ul>
           <li><strong>Упражнение 1.1. «Моя мотивация»</strong> — письменно ответьте: почему вы хотите консультировать через призму Ислама? Какие личные мотивы могут мешать объективности? Обсуждение в парах.</li>
@@ -1317,11 +1452,9 @@
           <li>Параноидная, психопатическая, шизоидная, мазохистическая, ОКР-личность</li>
           <li>Депрессия, травма, границы</li>
         </ol>
-
         <h4>Практический экзамен (3 часа)</h4>
         <p>Демонстрационная сессия 30 минут с «клиентом» (ролевая игра). Оценка:</p>
         <ul><li>Установление контакта</li><li>Соблюдение этики</li><li>Использование техник</li><li>Работа с религиозным контекстом</li><li>Завершение сессии</li></ul>
-
         <h4>Адаб — итоговый модуль</h4>
         <ul>
           <li><strong>Адаб с Аллахом:</strong> ихлас, таваккуль, дуа перед сессией</li>
@@ -1329,7 +1462,6 @@
           <li><strong>Адаб с коллегами:</strong> супервизия, поддержка, отсутствие конкуренции</li>
           <li><strong>Адаб с собой:</strong> забота о себе, баланс работы и ибады</li>
         </ul>
-
         <div class="illus">
           <svg viewBox="0 0 420 150" width="420" height="150">
             <path d="M210 20 L300 45 L300 85 C300 115 260 135 210 145 C160 135 120 115 120 85 L120 45 Z" fill="#f6e4dc" stroke="#c98a73" stroke-width="2.5"/>
@@ -1338,7 +1470,6 @@
           </svg>
           <div class="caption">Щит адаба — финальный этап обучения</div>
         </div>
-
         <h4>Итоговый экзамен (интерактивный)</h4>
         <p>Пройдите тест из 12 вопросов по всему курсу. Для каждого вопроса выберите один правильный ответ. В конце вы увидите оценку и сможете пересдать экзамен.</p>
         <div class="exam-wrap" id="examWrap">
@@ -1357,11 +1488,9 @@
             <button class="btn btn-primary exam-retry" onclick="startExam()">Пересдать экзамен</button>
           </div>
         </div>
-
         <h4>Практическое задание (Адаб)</h4>
         <p>Составьте личный «кодекс адаба» консультанта-мусульманина (10 пунктов). Обсуждение в группе.</p>
       </div>
-
       <div class="homework" data-hw="l16">
         <h5>Итоговое задание</h5>
         <div class="task-desc">Личный «кодекс адаба» консультанта-мусульманина (10 пунктов) + краткая рефлексия по курсу.</div>
@@ -1383,7 +1512,9 @@
 </main>
 
 <script>
-/* ── Toggle lessons ── */
+/* ══════════════════════════════════════════
+   TOGGLES
+   ══════════════════════════════════════════ */
 function toggleLesson(id){
   const el = document.getElementById(id);
   if(!el) return;
@@ -1396,11 +1527,10 @@ function scrollToModule(n){
 }
 
 /* ══════════════════════════════════════════
-   CANVAS NOTEBOOK WITH APPLE PENCIL SUPPORT
+   CANVAS NOTEBOOK
    ══════════════════════════════════════════ */
-const canvasMap = {}; // hwId -> [ {canvas, ctx, page, strokes}, ... ]
-const stateMap = {};  // hwId -> { activePage, tool, color, size }
-
+const canvasMap = {};
+const stateMap = {};
 const colors = ['#3f3a35','#7c7368','#c98a73','#9ba68a','#8578a3','#b97f78'];
 const sizes = [1.5, 2.5, 4];
 
@@ -1410,7 +1540,6 @@ function createNotebook(hwEl){
   const stack = hwEl.querySelector('.pages-stack');
   if(!stack) return;
 
-  /* toolbar */
   const bar = document.createElement('div');
   bar.className = 'pencil-bar';
   bar.innerHTML = `
@@ -1453,7 +1582,6 @@ function createNotebook(hwEl){
     }
   });
 
-  /* two pages */
   canvasMap[hwId] = [];
   for(let p=0; p<2; p++){
     const wrap = document.createElement('div');
@@ -1467,11 +1595,10 @@ function createNotebook(hwEl){
     wrap.appendChild(num);
     stack.appendChild(wrap);
 
-    const ctx = canvas.getContext('2d', {willReadFrequently:true});
+    const ctx = canvas.getContext('2d');
     const pageObj = { canvas, ctx, page:p, strokes:[], wrap };
     canvasMap[hwId].push(pageObj);
 
-    /* resize canvas to actual size */
     function resize(){
       const rect = wrap.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 2;
@@ -1482,11 +1609,11 @@ function createNotebook(hwEl){
       ctx.setTransform(dpr,0,0,dpr,0,0);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+      redrawPage(pageObj);
     }
     resize();
     window.addEventListener('resize', resize);
 
-    /* pointer events */
     let drawing = false;
     let last = null;
     function pos(e){
@@ -1494,6 +1621,7 @@ function createNotebook(hwEl){
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     }
     canvas.addEventListener('pointerdown', (e)=>{
+      if(canvas.dataset.locked === '1') return;
       e.preventDefault();
       canvas.setPointerCapture(e.pointerId);
       drawing = true;
@@ -1518,16 +1646,44 @@ function createNotebook(hwEl){
       }
       last = p;
     });
-    const endDraw = (e)=>{
-      if(!drawing) return;
-      drawing = false;
-    };
+    const endDraw = ()=>{ drawing = false; };
     canvas.addEventListener('pointerup', endDraw);
     canvas.addEventListener('pointercancel', endDraw);
-    canvas.addEventListener('pointerleave', (e)=>{ if(!drawing) return; });
+  }
+
+  const saved = loadState().drawings && loadState().drawings[hwId];
+  if(saved){
+    saved.forEach((strokes, idx)=>{
+      const pageObj = canvasMap[hwId][idx];
+      if(!pageObj) return;
+      pageObj.strokes = strokes || [];
+      requestAnimationFrame(()=>{ redrawPage(pageObj); });
+    });
   }
 }
 
+function redrawPage(pageObj){
+  const {ctx, canvas, strokes} = pageObj;
+  const dpr = window.devicePixelRatio || 2;
+  ctx.save();
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  strokes.forEach(stroke=>{
+    if(stroke.tool === 'eraser') return;
+    if(stroke.points.length === 0) return;
+    ctx.beginPath();
+    ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+    for(let i=1;i<stroke.points.length;i++){
+      ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+    }
+    ctx.strokeStyle = stroke.color;
+    ctx.lineWidth = stroke.size;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  });
+  ctx.restore();
+}
 function drawDot(pageObj, stroke){
   const {ctx} = pageObj;
   ctx.save();
@@ -1558,7 +1714,6 @@ function eraseAt(pageObj, p, radius){
   ctx.arc(p.x, p.y, radius, 0, Math.PI*2);
   ctx.fill();
   ctx.restore();
-  /* also remove strokes that intersect roughly */
   pageObj.strokes = pageObj.strokes.filter(s=>{
     return !s.points.some(pt=>{
       const dx = pt.x - p.x, dy = pt.y - p.y;
@@ -1566,52 +1721,67 @@ function eraseAt(pageObj, p, radius){
     });
   });
 }
-
 function initCanvasesIn(lessonId){
   const lesson = document.getElementById(lessonId);
   if(!lesson) return;
   lesson.querySelectorAll('.homework').forEach(hwEl => createNotebook(hwEl));
 }
-/* also init any already-open notebooks on load (none open by default) */
 
 /* ══════════════════════════════════════════
-   SUBMIT / REDO / STORAGE
+   STORAGE
    ══════════════════════════════════════════ */
-const STORAGE_KEY = 'islam_psych_v2';
-
+const STORAGE_KEY = 'islam_psych_v4';
 function loadState(){
   try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
   catch(e){ return {}; }
 }
 function saveState(s){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
-  catch(e){}
+  catch(e){ console.warn('Не удалось сохранить', e); }
 }
+function saveAllDrawings(){
+  const state = loadState();
+  state.drawings = state.drawings || {};
+  Object.keys(canvasMap).forEach(hwId=>{
+    state.drawings[hwId] = canvasMap[hwId].map(p=>p.strokes);
+  });
+  saveState(state);
+}
+let saveTimer = null;
+document.addEventListener('pointerup', ()=>{
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveAllDrawings, 600);
+});
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden) saveAllDrawings();
+});
+window.addEventListener('beforeunload', saveAllDrawings);
 
+/* ══════════════════════════════════════════
+   SUBMIT / REDO
+   ══════════════════════════════════════════ */
 function submitHW(id){
   const hwEl = document.querySelector(`.homework[data-hw="${id}"]`);
   if(!hwEl) return;
   if(!canvasMap[id]) createNotebook(hwEl);
   const pages = canvasMap[id];
 
-  /* check that something is drawn */
+  saveAllDrawings();
+
   let totalStrokes = 0;
   pages.forEach(p => totalStrokes += p.strokes.length);
 
   if(totalStrokes < 3){
-    alert('Пожалуйста, напишите ответ от руки на листах (минимум несколько штрихов), чтобы работа могла быть проверена.');
+    alert('Пожалуйста, напишите ответ от руки на листах (минимум несколько штрихов).');
     return;
   }
 
-  /* Heuristic: count strokes as effort. Estimate "words" ~ strokes/4 */
-  const estWords = Math.round(totalStrokes / 4);
   let score = 0;
   if(totalStrokes >= 20) score += 2;
   if(totalStrokes >= 60) score += 2;
   if(totalStrokes >= 120) score += 2;
   if(totalStrokes >= 220) score += 2;
   if(pages[1].strokes.length > 5) score += 2;
-
   if(score > 10) score = 10;
   if(score < 3) score = 3;
 
@@ -1635,9 +1805,8 @@ function submitHW(id){
   const redoBtn = document.getElementById('redo-'+id);
   if(redoBtn) redoBtn.style.display = 'inline-flex';
 
-  /* disable drawing */
   pages.forEach(p=>{
-    p.wrap.style.pointerEvents = 'none';
+    p.canvas.dataset.locked = '1';
     p.wrap.style.opacity = '.92';
   });
 
@@ -1659,7 +1828,7 @@ function redoHW(id){
   const pages = canvasMap[id];
   if(pages){
     pages.forEach(p=>{
-      p.wrap.style.pointerEvents = 'auto';
+      p.canvas.dataset.locked = '0';
       p.wrap.style.opacity = '1';
     });
   }
@@ -1684,7 +1853,6 @@ function updateProgress(){
   if(chip) chip.textContent = `Пройдено: ${done} / 16`;
 }
 
-/* restore badges on load */
 (function restore(){
   const state = loadState();
   for(let i=1;i<=16;i++){
@@ -1703,169 +1871,427 @@ function updateProgress(){
 })();
 
 /* ══════════════════════════════════════════
+   GLOBAL TOOLBAR: HIGHLIGHT + STICKY NOTE + STICKERS (SVG)
+   ══════════════════════════════════════════ */
+const HIGHLIGHT_COLORS = ['#f7d6d0','#f3e2b8','#d9e8c7','#d6d0ea','#f5d9c4'];
+
+/* Нарисованные SVG-стикеры (не эмодзи) */
+const STICKER_SVGS = [
+  // 1. Цветок
+  `<svg viewBox="0 0 64 64"><g fill="none" stroke="#c98a73" stroke-width="2"><circle cx="32" cy="32" r="7" fill="#f7e5dd"/><path d="M32 10 C22 10 20 24 32 28 C44 24 42 10 32 10Z" fill="#f3e4e1"/><path d="M54 32 C54 42 40 44 36 32 C40 20 54 22 54 32Z" fill="#f3e4e1"/><path d="M32 54 C42 54 44 40 32 36 C20 40 22 54 32 54Z" fill="#f3e4e1"/><path d="M10 32 C10 22 24 20 28 32 C24 44 10 42 10 32Z" fill="#f3e4e1"/></g></svg>`,
+  // 2. Лист
+  `<svg viewBox="0 0 64 64"><path d="M14 50 C14 28 30 14 52 12 C52 36 38 52 14 50Z" fill="#e8ede2" stroke="#9ba68a" stroke-width="2"/><path d="M18 46 C28 36 38 26 48 18" fill="none" stroke="#9ba68a" stroke-width="1.8"/></svg>`,
+  // 3. Луна и звезда
+  `<svg viewBox="0 0 64 64"><path d="M38 12 A20 20 0 1 0 52 48 A16 16 0 1 1 38 12Z" fill="#ede9f4" stroke="#8578a3" stroke-width="2"/><path d="M46 18 L48 22 L52 23 L49 26 L50 30 L46 28 L42 30 L43 26 L40 23 L44 22Z" fill="#f6e4dc" stroke="#c98a73" stroke-width="1.2"/></svg>`,
+  // 4. Книга
+  `<svg viewBox="0 0 64 64"><rect x="12" y="16" width="40" height="32" rx="5" fill="#f3e4e1" stroke="#b97f78" stroke-width="2"/><path d="M32 16 V48" stroke="#b97f78" stroke-width="2"/><path d="M18 26 H27 M18 32 H27 M37 26 H46 M37 32 H46" stroke="#b97f78" stroke-width="1.5"/></svg>`,
+  // 5. Птица (голубь)
+  `<svg viewBox="0 0 64 64"><path d="M14 40 C20 26 34 22 44 26 C48 18 54 20 52 26 C56 28 56 34 50 36 C44 46 28 50 14 40Z" fill="#fdfbf7" stroke="#7c7368" stroke-width="2"/><circle cx="45" cy="28" r="1.5" fill="#7c7368"/><path d="M18 40 L10 44" stroke="#7c7368" stroke-width="1.5"/></svg>`,
+  // 6. Сердце
+  `<svg viewBox="0 0 64 64"><path d="M32 52 C14 40 12 26 22 20 C28 17 32 22 32 26 C32 22 36 17 42 20 C52 26 50 40 32 52Z" fill="#f4e5e2" stroke="#d7a59e" stroke-width="2"/></svg>`,
+  // 7. Облачко
+  `<svg viewBox="0 0 64 64"><path d="M20 42 C10 42 10 30 20 30 C20 20 34 18 38 28 C48 24 54 34 48 42Z" fill="#eef3f8" stroke="#9aabba" stroke-width="2"/></svg>`,
+  // 8. Свеча
+  `<svg viewBox="0 0 64 64"><rect x="24" y="28" width="16" height="26" rx="4" fill="#f6ecd9" stroke="#c9a96a" stroke-width="2"/><path d="M32 28 C28 22 30 14 32 12 C34 14 36 22 32 28Z" fill="#f3d7a3" stroke="#c98a73" stroke-width="1.5"/><path d="M20 54 H44" stroke="#c9a96a" stroke-width="2"/></svg>`,
+  // 9. Мечеть (силуэт)
+  `<svg viewBox="0 0 64 64"><path d="M32 8 C24 16 22 24 22 32 V52 H42 V32 C42 24 40 16 32 8Z" fill="#f6e4dc" stroke="#c98a73" stroke-width="2"/><path d="M20 52 V38 C20 34 24 34 24 38 V52 M44 52 V38 C44 34 48 34 48 38 V52" fill="none" stroke="#c98a73" stroke-width="1.8"/><circle cx="32" cy="24" r="3" fill="none" stroke="#c98a73" stroke-width="1.5"/></svg>`,
+  // 10. Лист клёна / осенний листок
+  `<svg viewBox="0 0 64 64"><path d="M32 12 L36 22 L44 18 L42 28 L52 30 L44 36 L48 44 L38 42 L32 54 L26 42 L16 44 L20 36 L12 30 L22 28 L20 18 L28 22Z" fill="#f7e5dd" stroke="#c98a73" stroke-width="2"/></svg>`,
+  // 11. Звёздочка
+  `<svg viewBox="0 0 64 64"><path d="M32 10 L37 26 L54 26 L40 35 L45 52 L32 42 L19 52 L24 35 L10 26 L27 26Z" fill="#f3e2b8" stroke="#c9a96a" stroke-width="2"/></svg>`,
+  // 12. Волна / вода
+  `<svg viewBox="0 0 64 64"><path d="M8 38 C14 28 22 28 28 38 C34 48 42 48 48 38 C50 34 54 34 56 38" fill="none" stroke="#9aabba" stroke-width="2.5" stroke-linecap="round"/><path d="M8 46 C14 36 22 36 28 46 C34 56 42 56 48 46 C50 42 54 42 56 46" fill="none" stroke="#b7c5d0" stroke-width="2" stroke-linecap="round"/></svg>`,
+  // 13. Свечка/лампа
+  `<svg viewBox="0 0 64 64"><path d="M32 10 L42 26 H38 V48 H26 V26 H22 Z" fill="#f6ecd9" stroke="#c9a96a" stroke-width="2"/><path d="M32 10 V4" stroke="#c9a96a" stroke-width="2"/><circle cx="32" cy="52" r="6" fill="#f7e5dd" stroke="#c98a73" stroke-width="2"/></svg>`,
+  // 14. Веточка с цветком
+  `<svg viewBox="0 0 64 64"><path d="M14 50 C26 42 38 34 50 14" fill="none" stroke="#9ba68a" stroke-width="2"/><circle cx="50" cy="14" r="6" fill="#f3e4e1" stroke="#c98a73" stroke-width="2"/><circle cx="38" cy="28" r="5" fill="#f3e4e1" stroke="#c98a73" stroke-width="1.8"/><path d="M28 38 C22 34 18 38 22 44Z" fill="#e8ede2" stroke="#9ba68a" stroke-width="1.5"/></svg>`
+];
+
+const annotLayer = document.getElementById('annotLayer');
+const tbPalette = document.getElementById('tbPalette');
+const tbHighlight = document.getElementById('tbHighlight');
+const tbNote = document.getElementById('tbNote');
+const tbSticker = document.getElementById('tbSticker');
+
+/* Highlighters palette */
+HIGHLIGHT_COLORS.forEach((c)=>{
+  const sw = document.createElement('span');
+  sw.className = 'tb-color';
+  sw.style.background = c;
+  sw.dataset.color = c;
+  sw.onclick = ()=>{
+    tbPalette.querySelectorAll('.tb-color').forEach(x=>x.classList.remove('active'));
+    sw.classList.add('active');
+    currentHighlightColor = c;
+  };
+  tbPalette.appendChild(sw);
+});
+
+let currentHighlightColor = HIGHLIGHT_COLORS[0];
+let highlightMode = false;
+
+tbHighlight.onclick = ()=>{
+  highlightMode = !highlightMode;
+  tbHighlight.classList.toggle('active', highlightMode);
+  tbPalette.classList.toggle('open', highlightMode);
+  if(highlightMode){
+    alert('Выделитель включён. Выделяйте текст на странице — он покрасится пастельным маркером. Повторное нажатие выключит режим.');
+  }
+};
+
+document.addEventListener('mouseup', tryHighlight);
+document.addEventListener('touchend', tryHighlight);
+function tryHighlight(){
+  if(!highlightMode) return;
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed) return;
+  const range = sel.getRangeAt(0);
+  if(!range) return;
+  const ancestor = range.commonAncestorContainer;
+  const el = ancestor.nodeType === 3 ? ancestor.parentElement : ancestor;
+  if(!el) return;
+  if(el.closest('textarea, canvas, .sticky-note, .exam-wrap, .pencil-bar, #globalToolbar')) return;
+
+  const span = document.createElement('span');
+  span.className = 'hl-mark';
+  span.style.background = currentHighlightColor;
+  try{
+    range.surroundContents(span);
+  }catch(e){
+    const text = range.toString();
+    if(text){
+      const span2 = document.createElement('span');
+      span2.className = 'hl-mark';
+      span2.style.background = currentHighlightColor;
+      span2.textContent = text;
+      range.deleteContents();
+      range.insertNode(span2);
+    }
+  }
+  sel.removeAllRanges();
+  saveAnnotations();
+}
+
+/* ══════════════════════════════════════════
+   STICKY NOTE (бело-бежевая, сворачиваемая)
+   ══════════════════════════════════════════ */
+let noteZ = 130;
+function makeStickyNote(x, y, saved){
+  const note = document.createElement('div');
+  note.className = 'sticky-note';
+  note.style.left = (x ?? (window.scrollX + 140)) + 'px';
+  note.style.top = (y ?? (window.scrollY + 180)) + 'px';
+  note.style.zIndex = ++noteZ;
+  note.innerHTML = `
+    <div class="note-head">
+      <span class="note-title">Заметка</span>
+      <div class="note-controls">
+        <button class="note-btn note-collapse" title="Свернуть">–</button>
+        <button class="note-btn note-close" title="Удалить">✕</button>
+      </div>
+    </div>
+    <div class="note-body">
+      <canvas></canvas>
+    </div>
+    <div class="resize-handle"></div>
+  `;
+  annotLayer.appendChild(note);
+
+  const canvas = note.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 2;
+  function sizeCanvas(){
+    const r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(r.width * dpr));
+    canvas.height = Math.max(1, Math.floor(r.height * dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  }
+  setTimeout(sizeCanvas, 20);
+
+  let drawing = false, last = null;
+  canvas.addEventListener('pointerdown', (e)=>{
+    e.stopPropagation();
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    drawing = true;
+    const r = canvas.getBoundingClientRect();
+    last = {x: e.clientX - r.left, y: e.clientY - r.top};
+  });
+  canvas.addEventListener('pointermove', (e)=>{
+    if(!drawing) return;
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    const p = {x: e.clientX - r.left, y: e.clientY - r.top};
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = '#5a5048';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    last = p;
+  });
+  const end = ()=>{ drawing=false; saveAnnotations(); };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+
+  /* drag by header */
+  const head = note.querySelector('.note-head');
+  let dragging = false, dx = 0, dy = 0;
+  head.addEventListener('pointerdown', (e)=>{
+    if(e.target.closest('.note-btn')) return;
+    dragging = true;
+    note.style.zIndex = ++noteZ;
+    const r = note.getBoundingClientRect();
+    dx = e.clientX - r.left;
+    dy = e.clientY - r.top;
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointermove', (e)=>{
+    if(!dragging) return;
+    note.style.left = (e.clientX - dx + window.scrollX) + 'px';
+    note.style.top = (e.clientY - dy + window.scrollY) + 'px';
+  });
+  head.addEventListener('pointerup', ()=>{ dragging=false; saveAnnotations(); });
+
+  /* resize */
+  const handle = note.querySelector('.resize-handle');
+  let resizing = false, rw = 0, rh = 0, rx = 0, ry = 0;
+  handle.addEventListener('pointerdown', (e)=>{
+    e.stopPropagation();
+    resizing = true;
+    rw = note.offsetWidth; rh = note.offsetHeight;
+    rx = e.clientX; ry = e.clientY;
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', (e)=>{
+    if(!resizing) return;
+    note.style.width = Math.max(130, rw + (e.clientX - rx)) + 'px';
+    const body = note.querySelector('.note-body');
+    body.style.height = Math.max(50, rh - 70 + (e.clientY - ry)) + 'px';
+    sizeCanvas();
+  });
+  handle.addEventListener('pointerup', ()=>{ resizing=false; saveAnnotations(); });
+
+  /* collapse */
+  const collapseBtn = note.querySelector('.note-collapse');
+  collapseBtn.onclick = (e)=>{
+    e.stopPropagation();
+    note.classList.add('collapsed');
+    saveAnnotations();
+  };
+  note.addEventListener('click', ()=>{
+    if(note.classList.contains('collapsed')){
+      note.classList.remove('collapsed');
+      setTimeout(sizeCanvas, 30);
+      saveAnnotations();
+    }
+  });
+
+  /* close */
+  note.querySelector('.note-close').onclick = (e)=>{
+    e.stopPropagation();
+    note.remove();
+    saveAnnotations();
+  };
+
+  /* restore */
+  if(saved){
+    note.style.left = saved.x + 'px';
+    note.style.top = saved.y + 'px';
+    if(saved.w) note.style.width = saved.w + 'px';
+    if(saved.h){
+      const body = note.querySelector('.note-body');
+      body.style.height = Math.max(50, saved.h) + 'px';
+    }
+    if(saved.collapsed) note.classList.add('collapsed');
+    setTimeout(()=>{
+      if(!saved.collapsed){
+        sizeCanvas();
+        if(saved.data){
+          const img = new Image();
+          img.onload = ()=> ctx.drawImage(img, 0, 0, canvas.width/dpr, canvas.height/dpr);
+          img.src = saved.data;
+        }
+      }
+    }, 40);
+  }
+  return note;
+}
+
+tbNote.onclick = ()=>{
+  makeStickyNote(window.scrollX + 160, window.scrollY + 180);
+  saveAnnotations();
+};
+
+/* ══════════════════════════════════════════
+   STICKERS (SVG)
+   ══════════════════════════════════════════ */
+let stickerMenu = null;
+tbSticker.onclick = ()=>{
+  if(stickerMenu){ stickerMenu.remove(); stickerMenu = null; return; }
+  stickerMenu = document.createElement('div');
+  stickerMenu.style.cssText = `
+    position:fixed; left:62px; top:50%; transform:translateY(-50%);
+    background:rgba(253,251,247,.96); border:1px solid var(--line);
+    border-radius:16px; padding:10px; z-index:220;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:6px;
+    box-shadow:0 10px 30px rgba(90,75,60,.2);
+    max-height:80vh; overflow-y:auto;
+  `;
+  STICKER_SVGS.forEach(svg=>{
+    const b = document.createElement('button');
+    b.className = 'tb-sticker-btn';
+    b.style.cssText = `
+      width:46px; height:46px; border-radius:12px;
+      border:1px solid var(--line); background:#fff;
+      display:grid; place-items:center; cursor:pointer; padding:4px;
+    `;
+    b.innerHTML = svg;
+    b.querySelector('svg').style.width = '100%';
+    b.querySelector('svg').style.height = '100%';
+    b.onclick = ()=>{
+      makeSticker(svg, window.scrollX + 220, window.scrollY + 220);
+      stickerMenu.remove(); stickerMenu = null;
+      saveAnnotations();
+    };
+    stickerMenu.appendChild(b);
+  });
+  document.body.appendChild(stickerMenu);
+};
+
+function makeSticker(svg, x, y, saved){
+  const st = document.createElement('div');
+  st.className = 'sticker';
+  st.style.left = (x ?? (window.scrollX+200)) + 'px';
+  st.style.top = (y ?? (window.scrollY+200)) + 'px';
+  st.style.zIndex = ++noteZ;
+  st.innerHTML = `${svg}<button class="st-close">✕</button>`;
+
+  let dragging = false, dx = 0, dy = 0;
+  st.addEventListener('pointerdown', (e)=>{
+    if(e.target.classList.contains('st-close')) return;
+    e.preventDefault();
+    dragging = true;
+    st.style.zIndex = ++noteZ;
+    const r = st.getBoundingClientRect();
+    dx = e.clientX - r.left; dy = e.clientY - r.top;
+    st.setPointerCapture(e.pointerId);
+  });
+  st.addEventListener('pointermove', (e)=>{
+    if(!dragging) return;
+    st.style.left = (e.clientX - dx + window.scrollX) + 'px';
+    st.style.top = (e.clientY - dy + window.scrollY) + 'px';
+  });
+  st.addEventListener('pointerup', ()=>{ dragging=false; saveAnnotations(); });
+
+  st.querySelector('.st-close').onclick = (e)=>{
+    e.stopPropagation();
+    st.remove();
+    saveAnnotations();
+  };
+
+  annotLayer.appendChild(st);
+  return st;
+}
+
+/* ══════════════════════════════════════════
+   SAVE / RESTORE ANNOTATIONS (без очистки)
+   ══════════════════════════════════════════ */
+function saveAnnotations(){
+  const notes = [...document.querySelectorAll('.sticky-note')].map(n=>{
+    const c = n.querySelector('canvas');
+    const body = n.querySelector('.note-body');
+    return {
+      x: parseFloat(n.style.left),
+      y: parseFloat(n.style.top),
+      w: n.offsetWidth,
+      h: body ? parseFloat(body.style.height) || 82 : 82,
+      collapsed: n.classList.contains('collapsed'),
+      data: c ? c.toDataURL('image/png') : null
+    };
+  });
+  const stickers = [...document.querySelectorAll('.sticker')].map(s=>{
+    const svg = s.querySelector('svg')?.outerHTML || '';
+    return {
+      x: parseFloat(s.style.left),
+      y: parseFloat(s.style.top),
+      svg
+    };
+  });
+  const highlights = [...document.querySelectorAll('.hl-mark')].map(el=>({
+    text: el.textContent,
+    color: el.style.background
+  }));
+  const state = loadState();
+  state.annotations = { notes, stickers, highlights };
+  saveState(state);
+}
+
+function restoreAnnotations(){
+  const state = loadState();
+  const ann = state.annotations;
+  if(!ann) return;
+  (ann.notes||[]).forEach(n => makeStickyNote(n.x, n.y, n));
+  (ann.stickers||[]).forEach(s => makeSticker(s.svg, s.x, s.y));
+}
+restoreAnnotations();
+
+/* ══════════════════════════════════════════
    EXAM
    ══════════════════════════════════════════ */
 const examQuestions = [
-  {
-    q: 'Что является конечной целью консультирования через призму Ислама?',
-    options: [
-      'Только снятие симптомов и адаптация',
-      'Психологическое благополучие и приближение к Аллаху',
-      'Замена факиха в вопросах фикха',
-      'Только духовное наставничество без психологии'
-    ],
-    correct: 1
-  },
-  {
-    q: 'Какой принцип означает «конфиденциальность как религиозный долг»?',
-    options: ['Ихсан', 'Амана', 'Адль', 'Насиха'],
-    correct: 1
-  },
-  {
-    q: 'Что из перечисленного относится к сунне при гневе?',
-    options: [
-      'Громко высказать обиду',
-      'Сесть или лечь, совершить вуду, сказать аъузу',
-      'Немедленно ответить обидчику',
-      'Замолчать и уйти навсегда'
-    ],
-    correct: 1
-  },
-  {
-    q: 'В исламской перспективе темперамент — это…',
-    options: [
-      'То, что человек полностью выбирает сам',
-      'Данность, а характер (ахляк) — приобретается',
-      'То, что не имеет значения',
-      'Только наследственность без воспитания'
-    ],
-    correct: 1
-  },
-  {
-    q: 'Что означает аббревиатура GROW в коучинге?',
-    options: [
-      'Goal, Reality, Options, Will',
-      'Growth, Result, Openness, Work',
-      'Goal, Reflection, Observation, Wisdom',
-      'Guide, Reality, Options, Way'
-    ],
-    correct: 0
-  },
-  {
-    q: 'Какой уровень личности характеризуется диффузией идентичности и примитивными защитами?',
-    options: ['Здоровый', 'Невротический', 'Пограничный', 'Психотический'],
-    correct: 2
-  },
-  {
-    q: 'Когда консультант обязан нарушить конфиденциальность?',
-    options: [
-      'Если клиент не совершает намаз',
-      'Если есть угроза жизни или насилие',
-      'Если клиент просит совета по разводу',
-      'Если клиент не оплатил сессию'
-    ],
-    correct: 1
-  },
-  {
-    q: 'Что характерно для нарциссической личности?',
-    options: [
-      'Грандиозность, потребность в восхищении, отсутствие эмпатии',
-      'Театральность и поверхностная эмоциональность',
-      'Отстранённость и эмоциональная холодность',
-      'Перфекционизм и контроль'
-    ],
-    correct: 0
-  },
-  {
-    q: 'Какой признак относится к психотическому уровню?',
-    options: [
-      'Реалистичная самооценка',
-      'Тревога и ОКР',
-      'Бред и галлюцинации',
-      'Импульсивность без потери реальности'
-    ],
-    correct: 2
-  },
-  {
-    q: 'Что такое «сабр» в эмоционально-волевой регуляции?',
-    options: [
-      'Пассивное страдание',
-      'Активная регуляция и терпение',
-      'Подавление всех эмоций',
-      'Отказ от действий'
-    ],
-    correct: 1
-  },
-  {
-    q: 'Куда консультант направляет клиента при признаках психоза?',
-    options: ['К имаму', 'К факиху', 'К психиатру', 'К коучу'],
-    correct: 2
-  },
-  {
-    q: 'Что означает «адаб» в консультировании?',
-    options: [
-      'Только знание фикха',
-      'Этикет и уважение: с Аллахом, клиентом, коллегами, собой',
-      'Только супервизия',
-      'Только дуа перед сессией'
-    ],
-    correct: 1
-  }
+  {q:'Что является конечной целью консультирования через призму Ислама?',options:['Только снятие симптомов и адаптация','Психологическое благополучие и приближение к Аллаху','Замена факиха в вопросах фикха','Только духовное наставничество без психологии'],correct:1},
+  {q:'Какой принцип означает «конфиденциальность как религиозный долг»?',options:['Ихсан','Амана','Адль','Насиха'],correct:1},
+  {q:'Что из перечисленного относится к сунне при гневе?',options:['Громко высказать обиду','Сесть или лечь, совершить вуду, сказать аъузу','Немедленно ответить обидчику','Замолчать и уйти навсегда'],correct:1},
+  {q:'В исламской перспективе темперамент — это…',options:['То, что человек полностью выбирает сам','Данность, а характер (ахляк) — приобретается','То, что не имеет значения','Только наследственность без воспитания'],correct:1},
+  {q:'Что означает аббревиатура GROW в коучинге?',options:['Goal, Reality, Options, Will','Growth, Result, Openness, Work','Goal, Reflection, Observation, Wisdom','Guide, Reality, Options, Way'],correct:0},
+  {q:'Какой уровень личности характеризуется диффузией идентичности и примитивными защитами?',options:['Здоровый','Невротический','Пограничный','Психотический'],correct:2},
+  {q:'Когда консультант обязан нарушить конфиденциальность?',options:['Если клиент не совершает намаз','Если есть угроза жизни или насилие','Если клиент просит совета по разводу','Если клиент не оплатил сессию'],correct:1},
+  {q:'Что характерно для нарциссической личности?',options:['Грандиозность, потребность в восхищении, отсутствие эмпатии','Театральность и поверхностная эмоциональность','Отстранённость и эмоциональная холодность','Перфекционизм и контроль'],correct:0},
+  {q:'Какой признак относится к психотическому уровню?',options:['Реалистичная самооценка','Тревога и ОКР','Бред и галлюцинации','Импульсивность без потери реальности'],correct:2},
+  {q:'Что такое «сабр» в эмоционально-волевой регуляции?',options:['Пассивное страдание','Активная регуляция и терпение','Подавление всех эмоций','Отказ от действий'],correct:1},
+  {q:'Куда консультант направляет клиента при признаках психоза?',options:['К имаму','К факиху','К психиатру','К коучу'],correct:2},
+  {q:'Что означает «адаб» в консультировании?',options:['Только знание фикха','Этикет и уважение: с Аллахом, клиентом, коллегами, собой','Только супервизия','Только дуа перед сессией'],correct:1}
 ];
-
-let examIdx = 0;
-let examScore = 0;
-
+let examIdx = 0, examScore = 0;
 function startExam(){
-  examIdx = 0;
-  examScore = 0;
-  document.getElementById('examStart').style.display = 'none';
-  document.getElementById('examResult').style.display = 'none';
-  document.getElementById('examQuestion').style.display = 'block';
+  examIdx = 0; examScore = 0;
+  document.getElementById('examStart').style.display='none';
+  document.getElementById('examResult').style.display='none';
+  document.getElementById('examQuestion').style.display='block';
   renderExamQ();
 }
-
 function renderExamQ(){
   const q = examQuestions[examIdx];
   document.getElementById('examProgress').textContent = `Вопрос ${examIdx+1} из ${examQuestions.length}`;
   document.getElementById('examQ').textContent = q.q;
   const opts = document.getElementById('examOptions');
   opts.innerHTML = '';
-  q.options.forEach((opt, i)=>{
+  q.options.forEach((opt,i)=>{
     const btn = document.createElement('button');
-    btn.className = 'exam-opt';
-    btn.textContent = opt;
+    btn.className = 'exam-opt'; btn.textContent = opt;
     btn.onclick = ()=> answerExam(i, btn);
     opts.appendChild(btn);
   });
 }
-
 function answerExam(i, btn){
   const q = examQuestions[examIdx];
   const opts = document.getElementById('examOptions');
   const buttons = opts.querySelectorAll('.exam-opt');
   buttons.forEach(b=> b.disabled = true);
-  if(i === q.correct){
-    btn.classList.add('correct');
-    examScore++;
-  } else {
-    btn.classList.add('wrong');
-    buttons[q.correct].classList.add('correct');
-  }
+  if(i === q.correct){ btn.classList.add('correct'); examScore++; }
+  else { btn.classList.add('wrong'); buttons[q.correct].classList.add('correct'); }
   setTimeout(()=>{
     examIdx++;
-    if(examIdx < examQuestions.length){
-      renderExamQ();
-    } else {
-      showExamResult();
-    }
+    if(examIdx < examQuestions.length) renderExamQ();
+    else showExamResult();
   }, 700);
 }
-
 function showExamResult(){
-  document.getElementById('examQuestion').style.display = 'none';
+  document.getElementById('examQuestion').style.display='none';
   const res = document.getElementById('examResult');
-  res.style.display = 'block';
+  res.style.display='block';
   const pct = Math.round((examScore / examQuestions.length) * 100);
   document.getElementById('examScore').textContent = `${examScore} / ${examQuestions.length} (${pct}%)`;
   const fb = pct >= 90 ? 'Отлично! Вы готовы к практике.' :
@@ -1873,25 +2299,18 @@ function showExamResult(){
              pct >= 50 ? 'Удовлетворительно. Рекомендуется повторить материал.' :
                          'Требуется доработка. Пересдайте экзамен после повторения.';
   document.getElementById('examFeedback').textContent = fb;
-
-  /* save exam result and badge */
   if(pct >= 70){
     const badge = document.getElementById('badge-l16');
-    if(badge){
-      badge.textContent = 'Экзамен: ' + pct + '%';
-      badge.classList.add('done');
-    }
+    if(badge){ badge.textContent = 'Экзамен: '+pct+'%'; badge.classList.add('done'); }
     const state = loadState();
-    state['exam'] = { score: examScore, total: examQuestions.length, pct };
+    state.exam = { score: examScore, total: examQuestions.length, pct };
     saveState(state);
   }
 }
 
-/* Prevent pull-to-refresh on iPad while drawing */
 document.addEventListener('touchmove', (e)=>{
   if(e.target.closest('.sheet-wrap')) e.preventDefault();
 }, {passive:false});
-
 </script>
 </body>
 </html>
